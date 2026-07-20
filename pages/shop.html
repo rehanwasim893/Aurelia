@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop the AURELIA™ collection — luxury cashmere, silk, wool and more. Filter by gender, category, size, colour and price.">
+  <title>Shop — AURELIA™</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24' font-family='serif'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/shop.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="shop">
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span>Complimentary shipping on orders over £250 — Free returns within 30 days</span>
+    <button class="announcement-close" aria-label="Close announcement">×</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-links" role="list">
+        <li><a href="shop.html?gender=women" class="nav-link">Women</a></li>
+        <li><a href="shop.html?gender=men" class="nav-link">Men</a></li>
+        <li><a href="shop.html" class="nav-link active">New In</a></li>
+        <li><a href="shop.html?category=accessories" class="nav-link">Accessories</a></li>
+      </ul>
+      <a href="../index.html" class="logo" style="color:var(--color-charcoal)">Aurelia<sup>™</sup></a>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-action="open-search" aria-label="Search" style="color:var(--color-charcoal)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="nav-icon-btn" style="position:relative;color:var(--color-charcoal)" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-count" style="display:none"></span>
+        </a>
+        <button class="nav-icon-btn" data-action="open-cart" style="position:relative;color:var(--color-charcoal)" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:none"></span>
+        </button>
+        <button class="hamburger" aria-label="Open menu" aria-expanded="false" style="color:var(--color-charcoal)">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      <ul class="mobile-nav-links">
+        <li><a href="shop.html?gender=women" class="mobile-nav-link">Women</a></li>
+        <li><a href="shop.html?gender=men" class="mobile-nav-link">Men</a></li>
+        <li><a href="shop.html" class="mobile-nav-link">New In</a></li>
+        <li><a href="shop.html?category=accessories" class="mobile-nav-link">Accessories</a></li>
+        <li><a href="about.html" class="mobile-nav-link">Our Story</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu-footer">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay">
+    <div class="search-form">
+      <div class="search-input-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Search collections..." autocomplete="off">
+        <button id="search-close-btn" class="search-close">Esc</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Cart Overlay & Drawer -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">Your Cart</h2>
+      <button id="cart-close-btn" class="cart-close-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cart-drawer-body" class="cart-drawer-body"></div>
+    <div id="cart-drawer-footer" class="cart-drawer-footer"></div>
+  </aside>
+
+  <div id="quickview-overlay" class="modal-overlay"></div>
+
+  <!-- Page Header -->
+  <header class="page-header" style="padding-top:calc(var(--nav-height) + 38px + var(--spacing-4xl))">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Shop</span>
+      </nav>
+      <div class="page-header-inner">
+        <div>
+          <h1 class="section-heading" style="font-size:clamp(2rem,4vw,3rem)">The <em>Collection</em></h1>
+          <p style="font-size:0.875rem;color:var(--color-gray);margin-top:6px">
+            Autumn Winter 2025 — <span id="product-count">12 products</span>
+          </p>
+        </div>
+        <div class="gender-tabs">
+          <button class="gender-tab active" data-filter-gender="all">All</button>
+          <button class="gender-tab" data-filter-gender="women">Women</button>
+          <button class="gender-tab" data-filter-gender="men">Men</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main style="padding:var(--spacing-2xl) 0 var(--spacing-5xl)">
+    <div class="container">
+
+      <!-- Active Filter Tags -->
+      <div id="active-filter-tags" class="active-filter-tags"></div>
+
+      <!-- Shop Layout -->
+      <div class="shop-layout">
+
+        <!-- Filter Panel -->
+        <aside id="filter-panel" class="filter-panel" aria-label="Product filters">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-xl)">
+            <span style="font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase">Filters</span>
+            <button onclick="AureliaFilters.reset(); AureliaFilters.renderAll()"
+                    style="font-size:0.6875rem;color:var(--color-gray);text-decoration:underline;background:none;border:none;cursor:pointer;letter-spacing:0.05em">
+              Clear All
+            </button>
+          </div>
+
+          <!-- Category -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span class="filter-group-title">Category</span>
+            </div>
+            <div class="filter-group-body">
+              <button class="filter-btn active" data-filter-category="all">All Categories</button>
+              <button class="filter-btn" data-filter-category="coats">Coats &amp; Jackets</button>
+              <button class="filter-btn" data-filter-category="knitwear">Knitwear</button>
+              <button class="filter-btn" data-filter-category="dresses">Dresses</button>
+              <button class="filter-btn" data-filter-category="trousers">Trousers</button>
+              <button class="filter-btn" data-filter-category="blazers">Blazers</button>
+              <button class="filter-btn" data-filter-category="shirts">Shirts</button>
+              <button class="filter-btn" data-filter-category="suits">Tailoring</button>
+              <button class="filter-btn" data-filter-category="accessories">Accessories</button>
+              <button class="filter-btn" data-filter-category="footwear">Footwear</button>
+            </div>
+          </div>
+
+          <!-- Size -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span class="filter-group-title">Size</span>
+            </div>
+            <div class="filter-group-body" style="display:flex;flex-wrap:wrap;gap:8px">
+              <label class="filter-checkbox" style="flex-direction:column;align-items:center;cursor:pointer">
+                <input type="checkbox" data-filter-size="XS">
+                <span style="font-size:0.75rem;margin-top:2px">XS</span>
+              </label>
+              <label class="filter-checkbox" style="flex-direction:column;align-items:center;cursor:pointer">
+                <input type="checkbox" data-filter-size="S">
+                <span style="font-size:0.75rem;margin-top:2px">S</span>
+              </label>
+              <label class="filter-checkbox" style="flex-direction:column;align-items:center;cursor:pointer">
+                <input type="checkbox" data-filter-size="M">
+                <span style="font-size:0.75rem;margin-top:2px">M</span>
+              </label>
+              <label class="filter-checkbox" style="flex-direction:column;align-items:center;cursor:pointer">
+                <input type="checkbox" data-filter-size="L">
+                <span style="font-size:0.75rem;margin-top:2px">L</span>
+              </label>
+              <label class="filter-checkbox" style="flex-direction:column;align-items:center;cursor:pointer">
+                <input type="checkbox" data-filter-size="XL">
+                <span style="font-size:0.75rem;margin-top:2px">XL</span>
+              </label>
+              <label class="filter-checkbox" style="flex-direction:column;align-items:center;cursor:pointer">
+                <input type="checkbox" data-filter-size="XXL">
+                <span style="font-size:0.75rem;margin-top:2px">XXL</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Color -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span class="filter-group-title">Colour</span>
+            </div>
+            <div class="filter-group-body">
+              <div class="color-filter-options">
+                <button class="color-filter-btn" style="background:#F5F2EE;border:1px solid var(--color-border)" 
+                        title="Ivory" data-color="Ivory" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Ivory'); AureliaFilters.renderAll()"></button>
+                <button class="color-filter-btn" style="background:#C4946A" 
+                        title="Camel" data-color="Camel" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Camel'); AureliaFilters.renderAll()"></button>
+                <button class="color-filter-btn" style="background:#1C1C1A" 
+                        title="Black" data-color="Black" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Noir'); AureliaFilters.renderAll()"></button>
+                <button class="color-filter-btn" style="background:#2E2E2B" 
+                        title="Charcoal" data-color="Charcoal" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Charcoal'); AureliaFilters.renderAll()"></button>
+                <button class="color-filter-btn" style="background:#6B6B47" 
+                        title="Olive" data-color="Olive" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Olive'); AureliaFilters.renderAll()"></button>
+                <button class="color-filter-btn" style="background:#C8B89A" 
+                        title="Sand" data-color="Sand" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Sand'); AureliaFilters.renderAll()"></button>
+                <button class="color-filter-btn" style="background:#1B2E58" 
+                        title="Navy" data-color="Navy" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Navy'); AureliaFilters.renderAll()"></button>
+                <button class="color-filter-btn" style="background:#D4A9A0" 
+                        title="Blush" data-color="Blush" onclick="this.classList.toggle('active'); AureliaFilters.toggleArrayFilter('colors','Blush'); AureliaFilters.renderAll()"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span class="filter-group-title">Price Range</span>
+            </div>
+            <div class="filter-group-body">
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--color-gray);margin-bottom:var(--spacing-sm)">
+                <span>£<span id="price-min-label">0</span></span>
+                <span>£<span id="price-max-label">2000</span></span>
+              </div>
+              <input type="range" class="price-range-input" id="price-min"
+                     min="0" max="2000" value="0" step="25"
+                     aria-label="Minimum price">
+              <input type="range" class="price-range-input" id="price-max"
+                     min="0" max="2000" value="2000" step="25"
+                     aria-label="Maximum price" style="margin-top:8px">
+            </div>
+          </div>
+
+          <!-- Availability -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span class="filter-group-title">Availability</span>
+            </div>
+            <div class="filter-group-body">
+              <button class="filter-btn active" data-filter-availability="all">All Items</button>
+              <button class="filter-btn" data-filter-availability="in-stock">In Stock</button>
+              <button class="filter-btn" data-filter-availability="sale">On Sale</button>
+            </div>
+          </div>
+
+          <!-- Collection -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span class="filter-group-title">Collection</span>
+            </div>
+            <div class="filter-group-body">
+              <button class="filter-btn active" data-filter-availability="all" 
+                      onclick="AureliaFilters.setFilter('collection','all'); AureliaFilters.renderAll()">All Collections</button>
+              <button class="filter-btn"
+                      onclick="AureliaFilters.setFilter('collection','Autumn Winter 2025'); AureliaFilters.renderAll()">Autumn Winter 2025</button>
+              <button class="filter-btn"
+                      onclick="AureliaFilters.setFilter('collection','Essentials'); AureliaFilters.renderAll()">Essentials</button>
+              <button class="filter-btn"
+                      onclick="AureliaFilters.setFilter('collection','Resort 2025'); AureliaFilters.renderAll()">Resort 2025</button>
+              <button class="filter-btn"
+                      onclick="AureliaFilters.setFilter('collection','Spring Summer 2025'); AureliaFilters.renderAll()">Spring Summer 2025</button>
+              <button class="filter-btn"
+                      onclick="AureliaFilters.setFilter('collection','Accessories'); AureliaFilters.renderAll()">Accessories</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Products Area -->
+        <div>
+          <!-- Toolbar -->
+          <div class="shop-toolbar">
+            <div class="shop-toolbar-left">
+              <button id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+                Filters
+              </button>
+              <input type="search" id="shop-search-input" placeholder="Search products..." 
+                     autocomplete="off" aria-label="Search products">
+              <span class="shop-count" id="product-count" aria-live="polite">12 products</span>
+            </div>
+            <div class="shop-toolbar-right">
+              <select class="sort-select" aria-label="Sort products" onchange="AureliaFilters.setFilter('sort', this.value); AureliaFilters.renderAll()">
+                <option value="newest">Newest First</option>
+                <option value="popular">Most Popular</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="View mode">
+                <button id="view-grid" class="view-btn active" title="Grid view" aria-label="Grid view" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </button>
+                <button id="view-list" class="view-btn" title="List view" aria-label="List view" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="products-grid" id="shop-grid" role="list" aria-label="Products">
+            <!-- Populated by AureliaFilters.renderAll() -->
+            <div style="grid-column:1/-1;text-align:center;padding:var(--spacing-5xl)">
+              <div class="loading-dots"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">Aurelia<sup>™</sup></a>
+          <p class="footer-tagline">A luxury fashion house dedicated to refined, enduring design.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?gender=women">Women</a></li>
+            <li><a href="shop.html?gender=men">Men</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+            <li><a href="shop.html?availability=sale">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Help</h3>
+          <ul class="footer-links">
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 AURELIA™. All rights reserved.</p>
+        <div class="footer-payments">
+          <span class="payment-badge">Visa</span>
+          <span class="payment-badge">Mastercard</span>
+          <span class="payment-badge">PayPal</span>
+          <span class="payment-badge">Apple Pay</span>
+        </div>
+        <nav class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/filters.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

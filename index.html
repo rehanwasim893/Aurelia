@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURELIA™ — A luxury fashion house dedicated to refined, enduring design. Discover cashmere, silk, and premium knitwear crafted for those who appreciate quality above all.">
+  <meta name="keywords" content="luxury fashion, cashmere, silk, premium clothing, AURELIA">
+  <meta property="og:title" content="AURELIA™ — Luxury Fashion">
+  <meta property="og:description" content="Refined design. Enduring quality. Discover the new collection.">
+  <meta property="og:type" content="website">
+  <title>AURELIA™ — Luxury Fashion House</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24' font-family='serif'>A</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body data-page="home">
+
+  <!-- ── Scroll Progress ── -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ── Custom Cursor ── -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ── Loading Screen ── -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loading-logo">Aurelia<sup>™</sup></div>
+    <div class="loading-bar-wrapper">
+      <div class="loading-bar"></div>
+    </div>
+  </div>
+
+  <!-- ── Toast Container ── -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ── Announcement Bar ── -->
+  <div class="announcement-bar" role="banner">
+    <span>Complimentary shipping on orders over £250 — New Autumn Winter 2025 Collection now available</span>
+    <button class="announcement-close" aria-label="Close announcement">×</button>
+  </div>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar navbar--hero" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-links" role="list">
+        <li><a href="pages/shop.html?gender=women" class="nav-link" aria-label="Women's collection">Women</a></li>
+        <li><a href="pages/shop.html?gender=men" class="nav-link" aria-label="Men's collection">Men</a></li>
+        <li><a href="pages/shop.html" class="nav-link">New In</a></li>
+        <li><a href="pages/shop.html?category=accessories" class="nav-link">Accessories</a></li>
+      </ul>
+
+      <a href="index.html" class="logo" aria-label="AURELIA home">Aurelia<sup>™</sup></a>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-action="open-search" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <a href="pages/wishlist.html" class="nav-icon-btn" aria-label="Wishlist" style="position:relative">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="wishlist-count" aria-label="items in wishlist" style="display:none"></span>
+        </a>
+        <button class="nav-icon-btn" data-action="open-cart" aria-label="Shopping cart" style="position:relative">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" aria-label="items in cart" style="display:none"></span>
+        </button>
+        <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Mobile Menu ── -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-hidden="true">
+    <nav>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="pages/shop.html?gender=women" class="mobile-nav-link">Women</a></li>
+        <li><a href="pages/shop.html?gender=men" class="mobile-nav-link">Men</a></li>
+        <li><a href="pages/shop.html" class="mobile-nav-link">New In</a></li>
+        <li><a href="pages/shop.html?category=accessories" class="mobile-nav-link">Accessories</a></li>
+        <li><a href="pages/about.html" class="mobile-nav-link">Our Story</a></li>
+        <li><a href="pages/contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu-footer">
+      <a href="pages/about.html">About</a>
+      <a href="pages/contact.html">Contact</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Careers</a>
+    </div>
+  </div>
+
+  <!-- ── Search Overlay ── -->
+  <div id="search-overlay" class="search-overlay" role="search" aria-label="Site search">
+    <div class="search-form">
+      <div class="search-input-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="search-input" class="search-input"
+               placeholder="Search collections, styles..."
+               autocomplete="off" aria-label="Search">
+        <button id="search-close-btn" class="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div id="search-results"></div>
+      <div class="search-suggestions">
+        <span class="search-tag" onclick="document.getElementById('search-input').value='cashmere'; AureliaSearch.open()">Cashmere</span>
+        <span class="search-tag" onclick="document.getElementById('search-input').value='coats'; AureliaSearch.open()">Coats</span>
+        <span class="search-tag" onclick="document.getElementById('search-input').value='silk'; AureliaSearch.open()">Silk</span>
+        <span class="search-tag" onclick="document.getElementById('search-input').value='knitwear'; AureliaSearch.open()">Knitwear</span>
+        <span class="search-tag" onclick="document.getElementById('search-input').value='new arrivals'; AureliaSearch.open()">New Arrivals</span>
+        <span class="search-tag" onclick="document.getElementById('search-input').value='sale'; AureliaSearch.open()">Sale</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Cart Overlay ── -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+  <!-- ── Cart Drawer ── -->
+  <aside id="cart-drawer" class="cart-drawer" role="complementary" aria-label="Shopping cart">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">Your Cart</h2>
+      <button id="cart-close-btn" class="cart-close-btn" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="cart-drawer-body" class="cart-drawer-body"></div>
+    <div id="cart-drawer-footer" class="cart-drawer-footer"></div>
+  </aside>
+
+  <!-- ── Quick View Modal ── -->
+  <div id="quickview-overlay" class="modal-overlay" role="dialog"></div>
+
+  <!-- ══════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero banner">
+    <div class="hero-bg">
+      <img src="https://images.pexels.com/photos/34121562/pexels-photo-34121562.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1080&w=1920"
+           alt="AURELIA Autumn Winter 2025 — Luxury fashion editorial"
+           fetchpriority="high" width="1920" height="1080">
+    </div>
+    <div class="hero-content">
+      <p class="hero-label">Autumn Winter 2025 — New Collection</p>
+      <h1 class="hero-title">Draped in<br><em>Quiet</em><br>Luxury</h1>
+      <p class="hero-subtitle">A meditation on restraint. Pieces designed to last a lifetime, worn for every moment that matters.</p>
+      <div class="hero-cta">
+        <a href="pages/shop.html" class="btn btn--ghost">Explore the Collection</a>
+        <a href="pages/shop.html?gender=women" class="btn btn--outline" style="color:var(--color-cream);border-color:rgba(250,248,245,0.4)">Shop Women</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── Marquee ── -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Duplicated for seamless loop -->
+      <span class="marquee-item">Mongolian Cashmere</span>
+      <span class="marquee-item">Italian Silk</span>
+      <span class="marquee-item">Loro Piana Wool</span>
+      <span class="marquee-item">Belgian Linen</span>
+      <span class="marquee-item">Japanese Selvedge</span>
+      <span class="marquee-item">Egyptian Cotton</span>
+      <span class="marquee-item">Goodyear Welted</span>
+      <span class="marquee-item">Made in Italy</span>
+      <span class="marquee-item">Mongolian Cashmere</span>
+      <span class="marquee-item">Italian Silk</span>
+      <span class="marquee-item">Loro Piana Wool</span>
+      <span class="marquee-item">Belgian Linen</span>
+      <span class="marquee-item">Japanese Selvedge</span>
+      <span class="marquee-item">Egyptian Cotton</span>
+      <span class="marquee-item">Goodyear Welted</span>
+      <span class="marquee-item">Made in Italy</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       NEW COLLECTION SPLIT
+  ══════════════════════════════════════ -->
+  <section class="collection-split" aria-label="New collection">
+    <div class="collection-split-side">
+      <img src="https://images.pexels.com/photos/34769660/pexels-photo-34769660.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=700"
+           alt="AURELIA Women's Collection — Silk Satin Slip Dress" loading="lazy" width="700" height="900">
+      <div class="collection-split-overlay">
+        <span class="collection-split-label">Women's Collection</span>
+        <h2 class="collection-split-title">Silk &<br><em>Softness</em></h2>
+        <a href="pages/shop.html?gender=women" class="collection-split-link">
+          Discover Women
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="collection-split-side">
+      <img src="https://images.pexels.com/photos/17842463/pexels-photo-17842463.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=700"
+           alt="AURELIA Men's Collection — Relaxed Wool Overcoat" loading="lazy" width="700" height="900">
+      <div class="collection-split-overlay">
+        <span class="collection-split-label">Men's Collection</span>
+        <h2 class="collection-split-title">Structure &<br><em>Ease</em></h2>
+        <a href="pages/shop.html?gender=men" class="collection-split-link">
+          Discover Men
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FEATURED PRODUCTS
+  ══════════════════════════════════════ -->
+  <section class="section" aria-label="Featured products">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label reveal">The Edit</span>
+          <h2 class="section-heading reveal reveal-delay-1">Curated <em>Favourites</em></h2>
+        </div>
+        <a href="pages/shop.html" class="section-link reveal reveal-delay-2">
+          View All
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="products-grid stagger-children" id="featured-grid" role="list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       EDITORIAL FEATURE
+  ══════════════════════════════════════ -->
+  <section class="editorial-feature" aria-label="Editorial feature">
+    <div class="editorial-feature-media img-reveal">
+      <img src="https://images.pexels.com/photos/8516534/pexels-photo-8516534.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=900"
+           alt="AURELIA atelier — where craftsmanship meets creativity" loading="lazy" width="900" height="800">
+    </div>
+    <div class="editorial-feature-content">
+      <span class="editorial-feature-eyebrow reveal">The Atelier</span>
+      <h2 class="editorial-feature-title reveal reveal-delay-1">
+        Where every thread<br>tells a <em>story</em>
+      </h2>
+      <p class="editorial-feature-body reveal reveal-delay-2">
+        Each AURELIA piece begins life in our Milan atelier, where master craftspeople select only the finest materials from heritage mills across Europe. No shortcuts. No compromises. Only garments worthy of generations.
+      </p>
+      <div class="reveal reveal-delay-3">
+        <a href="pages/about.html" class="btn btn--outline">Our Craftsmanship</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       NEW ARRIVALS
+  ══════════════════════════════════════ -->
+  <section class="section" style="background:var(--color-warm-white)" aria-label="New arrivals">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label reveal">Just Arrived</span>
+          <h2 class="section-heading reveal reveal-delay-1">New <em>Arrivals</em></h2>
+        </div>
+        <a href="pages/shop.html?availability=new" class="section-link reveal reveal-delay-2">
+          Shop New In
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="products-grid stagger-children" id="new-arrivals-grid" role="list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CATEGORIES
+  ══════════════════════════════════════ -->
+  <section class="section" aria-label="Shop by category">
+    <div class="container">
+      <div class="section-header section-header--centered">
+        <span class="section-label reveal">Browse</span>
+        <h2 class="section-heading reveal reveal-delay-1">Shop by <em>Category</em></h2>
+      </div>
+      <div class="categories-grid">
+        <a href="pages/shop.html?category=coats" class="category-card reveal" aria-label="Shop Coats">
+          <img src="https://images.pexels.com/photos/34121562/pexels-photo-34121562.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=400" 
+               alt="Coats" loading="lazy" width="400" height="600">
+          <div class="category-card-overlay">
+            <h3 class="category-name">Coats</h3>
+            <span class="category-count">4 styles</span>
+          </div>
+        </a>
+        <a href="pages/shop.html?category=knitwear" class="category-card reveal reveal-delay-1" aria-label="Shop Knitwear">
+          <img src="https://images.pexels.com/photos/9594147/pexels-photo-9594147.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=400"
+               alt="Knitwear" loading="lazy" width="400" height="600">
+          <div class="category-card-overlay">
+            <h3 class="category-name">Knitwear</h3>
+            <span class="category-count">8 styles</span>
+          </div>
+        </a>
+        <a href="pages/shop.html?category=dresses" class="category-card reveal reveal-delay-2" aria-label="Shop Dresses">
+          <img src="https://images.pexels.com/photos/9690414/pexels-photo-9690414.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=400"
+               alt="Dresses" loading="lazy" width="400" height="600">
+          <div class="category-card-overlay">
+            <h3 class="category-name">Dresses</h3>
+            <span class="category-count">6 styles</span>
+          </div>
+        </a>
+        <a href="pages/shop.html?category=suits" class="category-card reveal reveal-delay-3" aria-label="Shop Tailoring">
+          <img src="https://images.pexels.com/photos/17615759/pexels-photo-17615759.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=400"
+               alt="Tailoring" loading="lazy" width="400" height="600">
+          <div class="category-card-overlay">
+            <h3 class="category-name">Tailoring</h3>
+            <span class="category-count">5 styles</span>
+          </div>
+        </a>
+        <a href="pages/shop.html?category=accessories" class="category-card reveal reveal-delay-4" aria-label="Shop Accessories">
+          <img src="https://images.pexels.com/photos/16470015/pexels-photo-16470015.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=400"
+               alt="Accessories" loading="lazy" width="400" height="600">
+          <div class="category-card-overlay">
+            <h3 class="category-name">Accessories</h3>
+            <span class="category-count">12 styles</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BEST SELLERS
+  ══════════════════════════════════════ -->
+  <section class="section" aria-label="Best sellers">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label reveal">Community Approved</span>
+          <h2 class="section-heading reveal reveal-delay-1">Best <em>Sellers</em></h2>
+        </div>
+        <a href="pages/shop.html?sort=popular" class="section-link reveal reveal-delay-2">
+          All Best Sellers
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="products-grid stagger-children" id="best-sellers-grid" role="list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BRAND STORY
+  ══════════════════════════════════════ -->
+  <section class="brand-story" aria-label="Brand story">
+    <div class="container">
+      <div class="brand-story-grid">
+        <div class="brand-story-media img-reveal">
+          <img class="brand-story-img"
+               src="https://images.pexels.com/photos/9850083/pexels-photo-9850083.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=560"
+               alt="AURELIA atelier craftspeople at work" loading="lazy" width="560" height="700">
+        </div>
+        <div class="brand-story-content">
+          <div class="brand-story-number reveal" aria-hidden="true">01</div>
+          <span class="section-label reveal">Our Philosophy</span>
+          <h2 class="section-heading reveal reveal-delay-1">Craft over<br><em>convention</em></h2>
+          <p class="brand-story-body reveal reveal-delay-2">
+            AURELIA was founded in 2014 with a single conviction: that true luxury is not about price — it is about the unwavering commitment to quality in every decision, from fibre selection to the last hand-finished stitch.
+          </p>
+          <p class="brand-story-body reveal reveal-delay-2" style="margin-top:1rem">
+            We source exclusively from heritage mills in Italy, Scotland, Ireland, and Japan. We work only with artisans who share our obsession with craft. And we design garments that improve with every wear.
+          </p>
+          <div class="reveal reveal-delay-3">
+            <a href="pages/about.html" class="btn btn--outline">Read Our Story</a>
+          </div>
+          <div class="brand-stats reveal reveal-delay-4">
+            <div>
+              <div class="brand-stat-number count-up" data-target="12" data-suffix="">12</div>
+              <div class="brand-stat-label">Years of Craft</div>
+            </div>
+            <div>
+              <div class="brand-stat-number count-up" data-target="48" data-suffix="">48</div>
+              <div class="brand-stat-label">Artisan Partners</div>
+            </div>
+            <div>
+              <div class="brand-stat-number count-up" data-target="9" data-suffix="">9</div>
+              <div class="brand-stat-label">Countries of Origin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       LOOKBOOK
+  ══════════════════════════════════════ -->
+  <section class="lookbook" aria-label="Lookbook">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">AW25 Lookbook</span>
+          <h2 class="section-heading">The <em>Collection</em></h2>
+        </div>
+        <a href="pages/shop.html" class="section-link">
+          Shop the Look
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div style="padding:0 var(--spacing-xl);margin-top:var(--spacing-3xl)">
+      <div class="swiper lookbook-swiper-el dark-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide lookbook-slide">
+            <img src="https://images.pexels.com/photos/6069816/pexels-photo-6069816.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=480" 
+                 alt="Look 1 — Merino Turtleneck" loading="lazy" width="480" height="700">
+            <div class="lookbook-slide-overlay">
+              <div class="lookbook-slide-name">Look 01 — The Essentialist</div>
+              <div class="lookbook-slide-price">From £285</div>
+            </div>
+          </div>
+          <div class="swiper-slide lookbook-slide">
+            <img src="https://images.pexels.com/photos/7653836/pexels-photo-7653836.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=480"
+                 alt="Look 2 — Relaxed Wool Overcoat" loading="lazy" width="480" height="700">
+            <div class="lookbook-slide-overlay">
+              <div class="lookbook-slide-name">Look 02 — The Overcoat</div>
+              <div class="lookbook-slide-price">From £895</div>
+            </div>
+          </div>
+          <div class="swiper-slide lookbook-slide">
+            <img src="https://images.pexels.com/photos/4355793/pexels-photo-4355793.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=480"
+                 alt="Look 3 — Spring Collection" loading="lazy" width="480" height="700">
+            <div class="lookbook-slide-overlay">
+              <div class="lookbook-slide-name">Look 03 — The Resort Edit</div>
+              <div class="lookbook-slide-price">From £475</div>
+            </div>
+          </div>
+          <div class="swiper-slide lookbook-slide">
+            <img src="https://images.pexels.com/photos/15432337/pexels-photo-15432337.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=480"
+                 alt="Look 4 — Editorial" loading="lazy" width="480" height="700">
+            <div class="lookbook-slide-overlay">
+              <div class="lookbook-slide-name">Look 04 — Monochrome</div>
+              <div class="lookbook-slide-price">From £195</div>
+            </div>
+          </div>
+          <div class="swiper-slide lookbook-slide">
+            <img src="https://images.pexels.com/photos/37260957/pexels-photo-37260957.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=480"
+                 alt="Look 5 — Autumn" loading="lazy" width="480" height="700">
+            <div class="lookbook-slide-overlay">
+              <div class="lookbook-slide-name">Look 05 — Autumn Texture</div>
+              <div class="lookbook-slide-price">From £395</div>
+            </div>
+          </div>
+          <div class="swiper-slide lookbook-slide">
+            <img src="https://images.pexels.com/photos/34769613/pexels-photo-34769613.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=700&w=480"
+                 alt="Look 6 — Men's Editorial" loading="lazy" width="480" height="700">
+            <div class="lookbook-slide-overlay">
+              <div class="lookbook-slide-name">Look 06 — The Avant</div>
+              <div class="lookbook-slide-price">From £425</div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination lookbook-pagination" style="margin-top:var(--spacing-xl);text-align:center;position:relative"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════ -->
+  <section class="section" aria-label="Customer reviews">
+    <div class="container">
+      <div class="section-header section-header--centered" style="margin-bottom:var(--spacing-3xl)">
+        <span class="section-label reveal">What They Say</span>
+        <h2 class="section-heading reveal reveal-delay-1">Worn &amp; <em>Loved</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <article class="testimonial-card reveal">
+          <div class="stars" style="margin-bottom:4px">
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+          </div>
+          <p class="testimonial-quote">"I've been purchasing from AURELIA for three years and every single piece has only gotten better with age. The cashmere coat I bought in 2022 is now my most treasured garment."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=80&w=80" alt="Isabelle M." loading="lazy">
+            <div>
+              <div class="testimonial-name">Isabelle M.</div>
+              <div class="testimonial-handle">Paris, France · Verified Buyer</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card reveal reveal-delay-1">
+          <div class="stars" style="margin-bottom:4px">
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+          </div>
+          <p class="testimonial-quote">"The overcoat is simply exceptional. In ten years of buying luxury menswear, I've never encountered such precision in construction. AURELIA is in a league of its own."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=80&w=80" alt="Thomas R." loading="lazy">
+            <div>
+              <div class="testimonial-name">Thomas R.</div>
+              <div class="testimonial-handle">Copenhagen, Denmark · Verified Buyer</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card reveal reveal-delay-2">
+          <div class="stars" style="margin-bottom:4px">
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+            <svg class="star" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8L11 4.2l-2.5 2.4.6 3.4L6 8.5l-3.1 1.5.6-3.4L1 4.2l3.6-.4z"/></svg>
+          </div>
+          <p class="testimonial-quote">"The silk slip dress arrived and it was even more beautiful in person. The packaging was stunning — it felt like unwrapping something truly precious. I'll be shopping here for life."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=80&w=80" alt="Charlotte B." loading="lazy">
+            <div>
+              <div class="testimonial-name">Charlotte B.</div>
+              <div class="testimonial-handle">London, UK · Verified Buyer</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       NEWSLETTER
+  ══════════════════════════════════════ -->
+  <section class="newsletter" aria-label="Newsletter signup">
+    <div class="container container--narrow" style="text-align:center">
+      <span class="section-label">Join the Inner Circle</span>
+      <h2 class="newsletter-title reveal">Private Access.<br><em>Exclusive</em> Offers.</h2>
+      <p class="newsletter-subtitle reveal reveal-delay-1">
+        Be the first to know about new collections, private sales, and invitations to exclusive AURELIA events.
+      </p>
+      <form class="newsletter-form reveal reveal-delay-2" id="newsletter-form" onsubmit="return false">
+        <input type="email" class="newsletter-input" placeholder="Your email address" 
+               aria-label="Email address" autocomplete="email" required>
+        <button type="submit" class="newsletter-submit">Subscribe</button>
+      </form>
+      <p class="newsletter-disclaimer reveal reveal-delay-3">
+        We respect your privacy. Unsubscribe at any time. No spam, ever.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       INSTAGRAM GALLERY
+  ══════════════════════════════════════ -->
+  <section class="section section--sm" aria-label="Instagram gallery">
+    <div class="container" style="text-align:center">
+      <div class="instagram-header">
+        <span class="section-label">Follow the Journey</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-handle" aria-label="Follow AURELIA on Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          @aurelia.official
+        </a>
+      </div>
+    </div>
+    <div class="instagram-grid">
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-item" aria-label="View on Instagram">
+        <img src="https://images.pexels.com/photos/6069816/pexels-photo-6069816.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400" 
+             alt="Instagram post 1" loading="lazy" width="400" height="400">
+        <div class="instagram-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-item" aria-label="View on Instagram">
+        <img src="https://images.pexels.com/photos/7653836/pexels-photo-7653836.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400"
+             alt="Instagram post 2" loading="lazy" width="400" height="400">
+        <div class="instagram-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-item" aria-label="View on Instagram">
+        <img src="https://images.pexels.com/photos/34769660/pexels-photo-34769660.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400"
+             alt="Instagram post 3" loading="lazy" width="400" height="400">
+        <div class="instagram-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-item" aria-label="View on Instagram">
+        <img src="https://images.pexels.com/photos/4355793/pexels-photo-4355793.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400"
+             alt="Instagram post 4" loading="lazy" width="400" height="400">
+        <div class="instagram-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-item" aria-label="View on Instagram">
+        <img src="https://images.pexels.com/photos/37260957/pexels-photo-37260957.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400"
+             alt="Instagram post 5" loading="lazy" width="400" height="400">
+        <div class="instagram-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="instagram-item" aria-label="View on Instagram">
+        <img src="https://images.pexels.com/photos/15432337/pexels-photo-15432337.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400"
+             alt="Instagram post 6" loading="lazy" width="400" height="400">
+        <div class="instagram-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Aurelia<sup>™</sup></a>
+          <p class="footer-tagline">
+            A luxury fashion house dedicated to refined, enduring design. Crafted for those who believe that quality and beauty are never in conflict.
+          </p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.140-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 3.135-1.867 3.135-4.563 0-2.386-1.715-4.054-4.163-4.054-2.835 0-4.498 2.126-4.498 4.322 0 .856.33 1.773.741 2.273a.3.3 0 0 1 .069.284c-.076.313-.244.995-.277 1.134-.044.183-.146.222-.336.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.938.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.57A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="pages/shop.html?gender=women">Women</a></li>
+            <li><a href="pages/shop.html?gender=men">Men</a></li>
+            <li><a href="pages/shop.html?category=knitwear">Knitwear</a></li>
+            <li><a href="pages/shop.html?category=coats">Coats &amp; Jackets</a></li>
+            <li><a href="pages/shop.html?category=accessories">Accessories</a></li>
+            <li><a href="pages/shop.html?availability=sale">Sale</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="pages/about.html">Our Story</a></li>
+            <li><a href="pages/about.html#sustainability">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Stockists</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Customer Care</h3>
+          <ul class="footer-links">
+            <li><a href="#">Shipping &amp; Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Care Instructions</a></li>
+            <li><a href="#">Gift Cards</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="pages/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 AURELIA™. All rights reserved. Design &amp; craftsmanship in Milan.</p>
+        <div class="footer-payments" aria-label="Accepted payment methods">
+          <span class="payment-badge">Visa</span>
+          <span class="payment-badge">Mastercard</span>
+          <span class="payment-badge">Amex</span>
+          <span class="payment-badge">PayPal</span>
+          <span class="payment-badge">Apple Pay</span>
+        </div>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Cookie Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Scroll To Top ── -->
+  <button class="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ── External Libraries ── -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+  <!-- ── Application Scripts ── -->
+  <script src="js/products.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- ── Newsletter Form Submit ── -->
+  <script>
+    document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = this.querySelector('input[type="email"]');
+      if (input && input.value) {
+        showToast('Welcome to the AURELIA inner circle.', 'success');
+        input.value = '';
+      }
+    });
+  </script>
+</body>
+</html>

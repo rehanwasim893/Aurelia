@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURELIA™ Product Detail — Luxury fashion crafted with the finest materials.">
+  <title>Product — AURELIA™</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24' font-family='serif'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/product.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    body { padding-top: calc(var(--nav-height) + 38px); }
+    .checkout-form-input, .checkout-form-select {
+      width: 100%; border: 1px solid var(--color-border);
+      background: transparent; padding: 12px 14px; font-size: 0.875rem;
+      font-family: var(--font-sans); border-radius: 2px; color: var(--color-charcoal);
+      transition: border-color var(--duration-fast); margin-bottom: 0;
+    }
+    .checkout-form-input:focus, .checkout-form-select:focus { border-color: var(--color-charcoal); outline: none; }
+    .checkout-form-input::placeholder { color: var(--color-gray-light); }
+  </style>
+</head>
+<body data-page="product">
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" style="position:fixed;top:0;left:0;right:0;z-index:1001">
+    <span>Complimentary shipping on orders over £250</span>
+    <button class="announcement-close" aria-label="Close">×</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" style="top:38px" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-links" role="list">
+        <li><a href="shop.html?gender=women" class="nav-link">Women</a></li>
+        <li><a href="shop.html?gender=men" class="nav-link">Men</a></li>
+        <li><a href="shop.html" class="nav-link">New In</a></li>
+        <li><a href="shop.html?category=accessories" class="nav-link">Accessories</a></li>
+      </ul>
+      <a href="../index.html" class="logo" style="color:var(--color-charcoal)">Aurelia<sup>™</sup></a>
+      <div class="nav-actions" style="color:var(--color-charcoal)">
+        <button class="nav-icon-btn" data-action="open-search" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="nav-icon-btn" style="position:relative" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-count" style="display:none"></span>
+        </a>
+        <button class="nav-icon-btn" data-action="open-cart" style="position:relative" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:none"></span>
+        </button>
+        <button class="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      <ul class="mobile-nav-links">
+        <li><a href="shop.html?gender=women" class="mobile-nav-link">Women</a></li>
+        <li><a href="shop.html?gender=men" class="mobile-nav-link">Men</a></li>
+        <li><a href="shop.html" class="mobile-nav-link">New In</a></li>
+        <li><a href="shop.html?category=accessories" class="mobile-nav-link">Accessories</a></li>
+        <li><a href="about.html" class="mobile-nav-link">Our Story</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Search, Cart, QuickView -->
+  <div id="search-overlay" class="search-overlay">
+    <div class="search-form">
+      <div class="search-input-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Search...">
+        <button id="search-close-btn" class="search-close">Esc</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">Your Cart</h2>
+      <button id="cart-close-btn" class="cart-close-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cart-drawer-body" class="cart-drawer-body"></div>
+    <div id="cart-drawer-footer" class="cart-drawer-footer"></div>
+  </aside>
+  <div id="quickview-overlay" class="modal-overlay"></div>
+
+  <!-- Main Product Content -->
+  <main id="product-main">
+    <!-- Populated by JS -->
+    <div style="display:flex;align-items:center;justify-content:center;min-height:60vh">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </main>
+
+  <!-- Related Products -->
+  <section class="related-products" id="related-products" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">You May Also Like</span>
+          <h2 class="section-heading">Related <em>Pieces</em></h2>
+        </div>
+        <a href="shop.html" class="section-link">
+          View All
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="products-grid" id="related-grid"></div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section" id="reviews-section" style="display:none">
+    <div class="container">
+      <h2 class="section-heading" style="margin-bottom:var(--spacing-3xl)">Customer <em>Reviews</em></h2>
+      <div id="reviews-container"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">Aurelia<sup>™</sup></a>
+          <p class="footer-tagline">A luxury fashion house dedicated to refined, enduring design.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?gender=women">Women</a></li>
+            <li><a href="shop.html?gender=men">Men</a></li>
+            <li><a href="shop.html?category=accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Help</h3>
+          <ul class="footer-links">
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 AURELIA™. All rights reserved.</p>
+        <div class="footer-payments">
+          <span class="payment-badge">Visa</span>
+          <span class="payment-badge">Mastercard</span>
+          <span class="payment-badge">PayPal</span>
+          <span class="payment-badge">Apple Pay</span>
+        </div>
+        <nav class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    /* ── Product Page Module ── */
+    const AureliaProductPage = (() => {
+      let product = null;
+      let currentImageIndex = 0;
+      let selectedSize = null;
+      let selectedColorIndex = 0;
+      let qty = 1;
+
+      function init() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || 1;
+        product = getProductById(parseInt(id));
+        if (!product) {
+          document.getElementById('product-main').innerHTML = '<div style="text-align:center;padding:var(--spacing-5xl)"><p style="font-family:var(--font-serif);font-size:1.5rem;color:var(--color-gray)">Product not found</p><a href="shop.html" class="btn btn--primary" style="margin-top:var(--spacing-xl);display:inline-flex">Back to Shop</a></div>';
+          return;
+        }
+
+        document.title = product.name + ' — AURELIA™';
+        renderProduct();
+        renderRelated();
+        renderReviews();
+      }
+
+      function renderProduct() {
+        const priceHTML = product.sale
+          ? `<span class="product-price">${formatPrice(product.price)}</span>
+             <span class="product-price-original">${formatPrice(product.originalPrice)}</span>
+             <span class="product-sale-badge">${Math.round((1 - product.price/product.originalPrice)*100)}% OFF</span>`
+          : `<span class="product-price">${formatPrice(product.price)}</span>`;
+
+        const stockBadge = product.stock === 'low-stock'
+          ? '<span style="display:inline-block;font-size:0.6875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-olive);border:1px solid var(--color-olive);padding:3px 8px;border-radius:2px;margin-top:-4px">Low Stock — Order Soon</span>'
+          : product.stock === 'sold-out'
+          ? '<span style="display:inline-block;font-size:0.6875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-error);border:1px solid var(--color-error);padding:3px 8px;border-radius:2px;margin-top:-4px">Sold Out</span>'
+          : '';
+
+        const thumbsHTML = product.images.map((img, i) =>
+          `<img class="gallery-thumb${i===0?' active':''}" src="${img}" alt="${product.name} view ${i+1}"
+               onclick="AureliaProductPage.setImage(${i})" loading="lazy">`
+        ).join('');
+
+        const colorsHTML = product.colors.map((c, i) =>
+          `<button class="color-swatch${i===0?' active':''}"
+                   style="background:${c.hex};border-color:${i===0?'white':'transparent'}"
+                   title="${c.name}"
+                   onclick="AureliaProductPage.selectColor(${i}, this)"
+                   aria-label="${c.name}"></button>`
+        ).join('');
+
+        const sizesHTML = product.sizes.map(s => {
+          const soldOut = product.soldOutSizes.includes(s);
+          return `<button class="size-btn${soldOut?' sold-out':''}"
+                         data-size="${s}"
+                         ${soldOut?'disabled':''}
+                         onclick="AureliaProductPage.selectSize('${s}', this)"
+                         aria-label="Size ${s}${soldOut?' (sold out)':''}">${s}</button>`;
+        }).join('');
+
+        const featuresHTML = product.features.map(f =>
+          `<li>${f}</li>`
+        ).join('');
+
+        document.getElementById('product-main').innerHTML = `
+          <div class="container">
+            <nav class="breadcrumb" style="padding-top:var(--spacing-xl)" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="shop.html">Shop</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">${product.name}</span>
+            </nav>
+            <div class="product-layout">
+              <!-- Gallery -->
+              <div class="product-gallery" id="product-gallery">
+                <div class="gallery-thumbnails" id="gallery-thumbs">${thumbsHTML}</div>
+                <div class="gallery-main" id="gallery-main" onclick="AureliaProductPage.toggleZoom(event)">
+                  <img class="gallery-main-img" id="gallery-main-img"
+                       src="${product.images[0]}"
+                       alt="${product.name}"
+                       width="600" height="800">
+                  <div class="gallery-nav">
+                    <button class="gallery-nav-btn" onclick="AureliaProductPage.prevImage(event)" aria-label="Previous image">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button class="gallery-nav-btn" onclick="AureliaProductPage.nextImage(event)" aria-label="Next image">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Info -->
+              <div class="product-info">
+                <div>
+                  <span class="product-collection">${product.collection}</span>
+                  ${stockBadge}
+                </div>
+                <h1 class="product-title">${product.name}</h1>
+                <div class="product-rating-row">
+                  ${renderStars(product.rating)}
+                  <span style="font-size:0.875rem;color:var(--color-gray);font-weight:500">${product.rating}</span>
+                  <a class="review-link" onclick="document.getElementById('reviews-section').scrollIntoView({behavior:'smooth'})">
+                    ${product.reviewCount} reviews
+                  </a>
+                </div>
+                <div class="product-price-row">${priceHTML}</div>
+
+                <div class="product-divider"></div>
+
+                <!-- Description -->
+                <p style="font-size:0.9375rem;line-height:1.8;color:var(--color-charcoal-mid)">${product.description}</p>
+
+                <div class="product-divider"></div>
+
+                <!-- Color -->
+                <div>
+                  <span class="color-selector-label">
+                    Colour: <span class="selected-color-name" id="selected-color-name">${product.colors[0].name}</span>
+                  </span>
+                  <div class="color-selector">${colorsHTML}</div>
+                </div>
+
+                <!-- Size -->
+                <div>
+                  <div class="size-selector-header">
+                    <span class="size-selector-label">Select Size</span>
+                    <button class="size-guide-link" onclick="showToast('Size guide coming soon', 'info')">Size Guide →</button>
+                  </div>
+                  <div class="sizes-grid">${sizesHTML}</div>
+                </div>
+
+                <!-- Quantity -->
+                <div>
+                  <span class="size-selector-label" style="display:block;margin-bottom:var(--spacing-sm)">Quantity</span>
+                  <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="AureliaProductPage.changeQty(-1)" aria-label="Decrease">−</button>
+                    <span class="quantity-value" id="product-qty">1</span>
+                    <button class="quantity-btn" onclick="AureliaProductPage.changeQty(1)" aria-label="Increase">+</button>
+                  </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="product-actions">
+                  <button class="btn-add-cart" onclick="AureliaProductPage.addToCart()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    Add to Cart
+                  </button>
+                  <button class="btn-add-wishlist" id="wishlist-btn" onclick="AureliaProductPage.toggleWishlist()">
+                    <svg id="wishlist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span id="wishlist-btn-text">Save to Wishlist</span>
+                  </button>
+                </div>
+
+                <!-- Meta -->
+                <div class="product-meta">
+                  <div class="product-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    <span>Free delivery on orders over £250. Estimated 2–4 business days.</span>
+                  </div>
+                  <div class="product-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+                    <span>Free returns within 30 days — no questions asked.</span>
+                  </div>
+                  <div class="product-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Authenticity guaranteed. Every AURELIA piece comes with a certificate of provenance.</span>
+                  </div>
+                </div>
+
+                <!-- Accordion -->
+                <div>
+                  <div class="accordion-item">
+                    <div class="accordion-header" onclick="AureliaProductPage.toggleAccordion(this)">
+                      <span>Composition &amp; Care</span>
+                      <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="accordion-body">
+                      <div class="accordion-content">
+                        <ul>${featuresHTML}</ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <div class="accordion-header" onclick="AureliaProductPage.toggleAccordion(this)">
+                      <span>Shipping &amp; Returns</span>
+                      <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="accordion-body">
+                      <div class="accordion-content">
+                        <p>Complimentary standard shipping on orders over £250. Express delivery available at checkout. All orders are carefully packaged in our signature AURELIA box with tissue paper and a wax seal.</p>
+                        <p style="margin-top:1em">Returns are accepted within 30 days of delivery. Items must be unworn and in original condition with all tags attached. Contact us to initiate a return.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <div class="accordion-header" onclick="AureliaProductPage.toggleAccordion(this)">
+                      <span>Sustainability</span>
+                      <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="accordion-body">
+                      <div class="accordion-content">
+                        <p>AURELIA is committed to responsible production. All our materials are sourced from certified mills with ethical practices. We use biodegradable packaging and work with suppliers who share our environmental values.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+
+        // Update wishlist state
+        updateWishlistBtn();
+      }
+
+      function setImage(index) {
+        currentImageIndex = index;
+        const img = document.getElementById('gallery-main-img');
+        const thumbs = document.querySelectorAll('.gallery-thumb');
+        if (img && product.images[index]) {
+          img.src = product.images[index];
+          img.alt = product.name + ' view ' + (index + 1);
+        }
+        thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+      }
+
+      function nextImage(e) {
+        e && e.stopPropagation();
+        if (!product) return;
+        setImage((currentImageIndex + 1) % product.images.length);
+      }
+
+      function prevImage(e) {
+        e && e.stopPropagation();
+        if (!product) return;
+        setImage((currentImageIndex - 1 + product.images.length) % product.images.length);
+      }
+
+      function toggleZoom(e) {
+        const main = document.getElementById('gallery-main');
+        if (!main) return;
+        const isZoomed = main.classList.toggle('zoomed');
+        if (isZoomed) {
+          const rect = main.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          main.style.setProperty('--zoom-x', x + '%');
+          main.style.setProperty('--zoom-y', y + '%');
+        }
+      }
+
+      function selectSize(size, btn) {
+        selectedSize = size;
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+
+      function selectColor(index, btn) {
+        selectedColorIndex = index;
+        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        const nameEl = document.getElementById('selected-color-name');
+        if (nameEl && product.colors[index]) nameEl.textContent = product.colors[index].name;
+      }
+
+      function changeQty(delta) {
+        qty = Math.max(1, Math.min(qty + delta, 10));
+        const qtyEl = document.getElementById('product-qty');
+        if (qtyEl) qtyEl.textContent = qty;
+      }
+
+      function addToCart() {
+        if (!product) return;
+        if (product.stock === 'sold-out') { showToast('This product is sold out', 'error'); return; }
+        const size = selectedSize || (product.sizes && product.sizes.length > 0 ? product.sizes[0] : 'One Size');
+        AureliaCart.addItem(product.id, size, qty);
+      }
+
+      function toggleWishlist() {
+        if (!product) return;
+        AureliaWishlist.toggle(product.id);
+        updateWishlistBtn();
+      }
+
+      function updateWishlistBtn() {
+        if (!product) return;
+        const btn  = document.getElementById('wishlist-btn');
+        const icon = document.getElementById('wishlist-icon');
+        const text = document.getElementById('wishlist-btn-text');
+        const wishlisted = AureliaWishlist.has(product.id);
+        if (btn) btn.style.borderColor = wishlisted ? 'var(--color-charcoal)' : '';
+        if (icon) {
+          icon.style.fill = wishlisted ? 'var(--color-charcoal)' : 'none';
+          icon.style.stroke = 'currentColor';
+        }
+        if (text) text.textContent = wishlisted ? 'Saved to Wishlist' : 'Save to Wishlist';
+      }
+
+      function toggleAccordion(header) {
+        const item = header.closest('.accordion-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item.open').forEach(el => el.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      }
+
+      function renderRelated() {
+        if (!product) return;
+        const related = AURELIA_PRODUCTS.filter(p => p.id !== product.id && (p.category === product.category || p.gender === product.gender)).slice(0, 4);
+        const section = document.getElementById('related-products');
+        const grid = document.getElementById('related-grid');
+        if (section && grid && related.length > 0) {
+          grid.innerHTML = related.map((p, i) => renderProductCard(p, i * 80)).join('');
+          section.style.display = 'block';
+          setTimeout(() => grid.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')), 200);
+        }
+      }
+
+      function renderReviews() {
+        if (!product) return;
+        const reviews = AURELIA_REVIEWS[product.id] || [];
+        const section = document.getElementById('reviews-section');
+        const container = document.getElementById('reviews-container');
+        if (!section || !container) return;
+
+        const avgRating = reviews.length > 0
+          ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
+          : product.rating;
+
+        section.style.display = 'block';
+        container.innerHTML = `
+          <div class="reviews-summary">
+            <div class="reviews-average">
+              <div class="reviews-score">${avgRating}</div>
+              ${renderStars(parseFloat(avgRating))}
+              <div class="reviews-out-of">out of 5 · ${product.reviewCount} reviews</div>
+            </div>
+            <div class="reviews-breakdown">
+              ${[5,4,3,2,1].map(s => `
+                <div class="rating-bar-row">
+                  <span class="rating-bar-label">${s} star</span>
+                  <div class="rating-bar-track"><div class="rating-bar-fill" style="width:${s===5?75:s===4?15:s===3?7:3}%"></div></div>
+                  <span class="rating-bar-count">${s===5?94:s===4?19:s===3?9:s===2?0:2}</span>
+                </div>`).join('')}
+            </div>
+          </div>
+          ${reviews.length > 0 ? `
+          <div class="reviews-grid">
+            ${reviews.map(r => `
+              <article class="review-card">
+                <div class="review-header">
+                  <div class="review-author-info">
+                    <span class="review-author-name">${r.author}</span>
+                    <span class="review-author-location">${r.location}</span>
+                  </div>
+                  <span class="review-date">${r.date}</span>
+                </div>
+                ${renderStars(r.rating)}
+                <p class="review-text" style="margin-top:10px">"${r.text}"</p>
+                <div class="review-verified">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  Verified Purchase
+                </div>
+              </article>`).join('')}
+          </div>` : '<p style="font-size:0.875rem;color:var(--color-gray)">No reviews yet. Be the first to review this product.</p>'}`;
+      }
+
+      return { init, setImage, nextImage, prevImage, toggleZoom, selectSize, selectColor, changeQty, addToCart, toggleWishlist, toggleAccordion };
+    })();
+
+    window.AureliaProductPage = AureliaProductPage;
+
+    // Init on DOMContentLoaded (app.js handles this via data-page="product")
+    document.addEventListener('DOMContentLoaded', () => {
+      AureliaProductPage.init();
+    });
+  </script>
+</body>
+</html>

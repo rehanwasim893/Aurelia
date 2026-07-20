@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact AURELIA™ — We're here to help. Reach us via email, phone, or visit our Milan atelier.">
+  <title>Contact — AURELIA™</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24' font-family='serif'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: var(--spacing-4xl); align-items: start;
+      padding: var(--spacing-5xl) 0;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: var(--spacing-2xl); }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: var(--spacing-lg);
+      padding: var(--spacing-xl); background: var(--color-warm-white);
+      border: 1px solid var(--color-border); border-radius: 2px;
+      transition: box-shadow var(--duration-mid);
+    }
+    .contact-item:hover { box-shadow: var(--shadow-md); }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--color-charcoal); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-icon svg { width: 20px; height: 20px; stroke: var(--color-cream); stroke-width: 1.5; }
+    .contact-item-title { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-item-text { font-size: 0.875rem; color: var(--color-charcoal-mid); line-height: 1.6; }
+    .contact-item-link { font-size: 0.875rem; color: var(--color-olive); text-decoration: underline; text-underline-offset: 2px; }
+    .contact-form-wrapper {
+      background: var(--color-warm-white); border: 1px solid var(--color-border);
+      border-radius: 2px; padding: var(--spacing-2xl);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--spacing-md); }
+    .form-label { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-charcoal-mid); }
+    .form-control {
+      border: 1px solid var(--color-border); background: var(--color-cream);
+      padding: 12px 14px; font-size: 0.875rem; font-family: var(--font-sans);
+      border-radius: 2px; color: var(--color-charcoal);
+      transition: border-color var(--duration-fast); width: 100%;
+    }
+    .form-control:focus { border-color: var(--color-charcoal); outline: none; }
+    .form-control::placeholder { color: var(--color-gray-light); }
+    textarea.form-control { resize: vertical; min-height: 140px; }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-sm); }
+    .hours-row { display: flex; justify-content: space-between; font-size: 0.8125rem; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--color-charcoal-mid); }
+    .hours-time { font-weight: 500; color: var(--color-charcoal); }
+    @media (max-width: 1023px) {
+      .contact-grid { grid-template-columns: 1fr; gap: var(--spacing-2xl); }
+    }
+    @media (max-width: 767px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="contact">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="announcement-bar">
+    <span>Our client care team responds within 24 hours, Monday to Friday</span>
+    <button class="announcement-close" aria-label="Close">×</button>
+  </div>
+
+  <nav class="navbar scrolled" aria-label="Main navigation">
+    <div class="nav-inner">
+      <ul class="nav-links">
+        <li><a href="shop.html?gender=women" class="nav-link">Women</a></li>
+        <li><a href="shop.html?gender=men" class="nav-link">Men</a></li>
+        <li><a href="shop.html" class="nav-link">New In</a></li>
+        <li><a href="about.html" class="nav-link">Our Story</a></li>
+      </ul>
+      <a href="../index.html" class="logo" style="color:var(--color-charcoal)">Aurelia<sup>™</sup></a>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" data-action="open-search" aria-label="Search" style="color:var(--color-charcoal)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="nav-icon-btn" style="position:relative;color:var(--color-charcoal)" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-count" style="display:none"></span>
+        </a>
+        <button class="nav-icon-btn" data-action="open-cart" style="position:relative;color:var(--color-charcoal)" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:none"></span>
+        </button>
+        <button class="hamburger" aria-label="Open menu" style="color:var(--color-charcoal)"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      <ul class="mobile-nav-links">
+        <li><a href="shop.html?gender=women" class="mobile-nav-link">Women</a></li>
+        <li><a href="shop.html?gender=men" class="mobile-nav-link">Men</a></li>
+        <li><a href="about.html" class="mobile-nav-link">Our Story</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div id="search-overlay" class="search-overlay">
+    <div class="search-form">
+      <div class="search-input-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Search...">
+        <button id="search-close-btn" class="search-close">Esc</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">Your Cart</h2>
+      <button id="cart-close-btn" class="cart-close-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cart-drawer-body" class="cart-drawer-body"></div>
+    <div id="cart-drawer-footer" class="cart-drawer-footer"></div>
+  </aside>
+
+  <!-- Page Header -->
+  <header class="page-header" style="padding-top:calc(var(--nav-height) + 38px + var(--spacing-4xl))">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+      <h1 class="section-heading" style="font-size:clamp(2rem,4vw,3rem);margin-top:var(--spacing-md)">
+        Get in <em>Touch</em>
+      </h1>
+      <p style="font-size:0.9375rem;color:var(--color-gray);margin-top:var(--spacing-md);max-width:500px;line-height:1.6">
+        Our client care team is available Monday to Friday, 9am–6pm GMT. We aim to respond to all enquiries within 24 hours.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+            </div>
+            <div>
+              <p class="contact-item-title">Client Care</p>
+              <p class="contact-item-text">Speak with a member of our team for personalised assistance with orders, styling advice, or any enquiry.</p>
+              <a href="tel:+442071234567" class="contact-item-link">+44 20 7123 4567</a>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-1">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <p class="contact-item-title">Email</p>
+              <p class="contact-item-text">For non-urgent enquiries, orders, returns, and partnerships. We respond within one business day.</p>
+              <a href="mailto:clientcare@aurelia.com" class="contact-item-link">clientcare@aurelia.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-2">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="contact-item-title">Milan Atelier</p>
+              <p class="contact-item-text">Visit us by appointment at our Navigli atelier. Private styling sessions and bespoke commissions available.</p>
+              <p class="contact-item-text" style="margin-top:4px">Via Savona 12, 20144 Milano, Italy</p>
+              <a href="#" class="contact-item-link" onclick="showToast('Book via email: atelier@aurelia.com', 'info'); return false">Book an Appointment →</a>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-3">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="contact-item-title">Opening Hours</p>
+              <div style="margin-top:var(--spacing-sm)">
+                <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 – 18:00 GMT</span></div>
+                <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00 – 16:00 GMT</span></div>
+                <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Closed</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+   <div class="form-field" style="display:flex;flex-direction:row;align-items:flex-start;gap:10px">
+    <input
+        type="checkbox"
+        id="contact-privacy"
+        required
+        style="width:16px;height:16px;accent-color:var(--color-charcoal);cursor:pointer;flex-shrink:0;margin-top:3px;"
+    >
+
+    <label
+        for="contact-privacy"
+        style="font-size:0.75rem;color:var(--color-gray);cursor:pointer;line-height:1.5;"
+    >
+        I agree to AURELIA's
+        <a href="#" style="text-decoration:underline">Privacy Policy</a>
+        and consent to being contacted regarding my enquiry.
+    </label>
+</div>
+
+  <!-- FAQ -->
+  <section class="section" style="background:var(--color-warm-white)">
+    <div class="container container--narrow">
+      <div style="text-align:center;margin-bottom:var(--spacing-3xl)">
+        <span class="section-label reveal">Quick Answers</span>
+        <h2 class="section-heading reveal reveal-delay-1">Frequently Asked <em>Questions</em></h2>
+      </div>
+      <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">Aurelia<sup>™</sup></a>
+          <p class="footer-tagline">A luxury fashion house dedicated to refined, enduring design.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?gender=women">Women</a></li>
+            <li><a href="shop.html?gender=men">Men</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 AURELIA™. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    /* FAQ */
+    const faqs = [
+      { q: "How long does delivery take?", a: "Standard delivery takes 2–4 business days within the UK. International orders typically arrive within 5–10 business days. Express delivery options are available at checkout." },
+      { q: "What is your returns policy?", a: "We accept returns within 30 days of delivery. Items must be unworn, unwashed, and in original condition with all tags attached. Return shipping is complimentary." },
+      { q: "How should I care for my cashmere pieces?", a: "We recommend hand-washing or dry cleaning all cashmere garments. Store folded, never hung, in a breathable cotton bag. Our care cards included with each purchase provide detailed guidance." },
+      { q: "Do you offer bespoke or alterations services?", a: "Yes — our Milan atelier offers bespoke commissions and alterations on select pieces. Please contact us at atelier@aurelia.com to discuss your requirements." },
+      { q: "Are your products ethically produced?", a: "Absolutely. We work exclusively with certified ethical suppliers, pay fair wages throughout our supply chain, and use only sustainably sourced natural fibres. Our full supply chain report is available on request." },
+      { q: "Do you offer gift wrapping?", a: "All AURELIA orders are shipped in our signature gift box with tissue paper and a wax seal — at no additional cost. We can also include a handwritten note." }
+    ];
+
+    const faqList = document.getElementById('faq-list');
+    if (faqList) {
+      faqList.innerHTML = faqs.map((faq, i) => `
+        <div class="accordion-item reveal ${i > 0 ? 'reveal-delay-' + Math.min(i, 4) : ''}">
+          <div class="accordion-header" onclick="this.closest('.accordion-item').classList.toggle('open')">
+            <span>${faq.q}</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">${faq.a}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    /* Contact Form */
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const privacy = document.getElementById('contact-privacy');
+      if (!privacy.checked) { showToast('Please agree to our Privacy Policy', 'error'); return; }
+      const btn = e.target.querySelector('[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+        showToast("Message sent. We'll respond within 24 hours.", 'success');
+        e.target.reset();
+      }, 1500);
+    });
+  </script>
+
+  <style>
+    .accordion-item { border-bottom: 1px solid var(--color-border); }
+    .accordion-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--spacing-lg) 0; cursor: pointer;
+      font-size: 0.9375rem; color: var(--color-charcoal);
+    }
+    .accordion-icon { width: 20px; height: 20px; stroke-width: 1.5; transition: transform var(--duration-fast); color: var(--color-gray); }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.5s var(--ease-out); }
+    .accordion-item.open .accordion-body { max-height: 300px; }
+    .accordion-content { padding-bottom: var(--spacing-lg); font-size: 0.875rem; line-height: 1.7; color: var(--color-charcoal-mid); }
+  </style>
+</body>
+</html>
